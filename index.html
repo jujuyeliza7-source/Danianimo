@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Amor, Dani</title>
+    <style>
+        /* Estilos Generales - Fondo sobrio y elegante */
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
+            color: #f8fafc;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 500px;
+            padding: 30px;
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        /* Tipografías limpias, sin cursivas pesadas */
+        h1 {
+            font-size: 2rem;
+            color: #38bdf8;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+            margin-bottom: 25px;
+        }
+
+        .highlight {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        /* Botón de Abrazo y Contención */
+        .btn-abrazo {
+            background: linear-gradient(45deg, #0284c7, #0369a1);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-abrazo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.6);
+        }
+
+        .btn-abrazo:active {
+            transform: scale(0.98);
+        }
+
+        /* Mensaje Oculto que aparece con fuerza */
+        .mensaje-oculto {
+            display: none;
+            margin-top: 25px;
+            animation: fadeIn 1.5s ease forwards;
+        }
+
+        .lema {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fbbf24;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Animación de partículas (Lluvia de amor) */
+        .particula {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0;
+            animation: volar 3s linear forwards;
+        }
+
+        /* Keyframes para Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes volar {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0.5);
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(var(--custom-X)) scale(1.2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Fuerza, mi amor</h1>
+        <p>Sé que a veces los días se ponen cuesta arriba y el cansancio pesa, pero quiero recordarte algo vital: <span class="highlight">No estás solo. Estás conmigo.</span></p>
+        
+        <p>Me pediste un abrazo, y acá lo tenés. Presioná el botón para recibirlo con todo mi corazón.</p>
+
+        <button class="btn-abrazo" onclick="activarAbrazo()">Recibir mi Abrazo</button>
+
+        <div class="mensaje-oculto" id="mensajeAmor">
+            <p>Te envío un abrazo eterno que te sostenga, miles de besos para calmar la mente y todo mi apoyo incondicional. Sos un hombre increíblemente fuerte, Dani.</p>
+            <p class="highlight">Mirá al frente. Esto es temporal.</p>
+            <div class="lema">Somos uno solo contra todos.<br>Juntos a la par lo lograremos.</div>
+        </div>
+    </div>
+
+    <script>
+        function activarAbrazo() {
+            // Mostrar el mensaje emotivo
+            const mensaje = document.getElementById('mensajeAmor');
+            mensaje.style.display = 'block';
+
+            // Crear lluvia de partículas de apoyo (corazones y estrellas doradas/azules)
+            for (let i = 0; i < 50; i++) {
+                crearParticula();
+            }
+        }
+
+        function crearParticula() {
+            const particula = document.createElement('div');
+            particula.classList.add('particula');
+            
+            // Alternar entre emojis cargados de afecto y fuerza
+            const opciones = ['💙', '✨', '⚡', '👑', '💪'];
+            particula.innerText = opciones[Math.floor(Math.random() * opciones.length)];
+            
+            // Posición horizontal aleatoria
+            particula.style.left = Math.random() * 100 + 'vw';
+            
+            // Tamaño aleatorio
+            particula.style.fontSize = Math.random() * 20 + 15 + 'px';
+            
+            // Variable personalizada para el movimiento oblicuo en CSS
+            const direccionX = (Math.random() - 0.5) * 200; // Desplazamiento hacia la izquierda o derecha
+            particula.style.setProperty('--custom-X', `${direccionX}px`);
+            
+            // Retraso aleatorio para que no salgan todas juntas
+            particula.style.animationDelay = Math.random() * 1 + 's';
+            
+            document.body.appendChild(particula);
+
+            // Limpiar el HTML eliminando el elemento después de la animación
+            setTimeout(() => {
+                particula.remove();
+            }, 4000);
+        }
+    </script>
+
+</body>
+</html>
